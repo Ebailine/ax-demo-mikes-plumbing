@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mike's Plumbing & HVAC | Licensed & Insured | 24/7 Emergency Service</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#333;line-height:1.6}
+a{text-decoration:none;color:inherit}
+
+/* Header */
+.topbar{background:#1a3a5c;color:#fff;font-size:.85rem;padding:8px 0;text-align:center}
+.topbar span{margin:0 15px}
+header{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);position:sticky;top:0;z-index:100}
+.header-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{width:50px;height:50px;background:#e8720c;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff}
+.logo h1{font-size:1.3rem;color:#1a3a5c;line-height:1.2}
+.logo h1 small{font-size:.7rem;color:#e8720c;font-weight:600;letter-spacing:1px;display:block}
+nav a{margin-left:25px;font-weight:500;color:#1a3a5c;font-size:.95rem}
+nav a:hover{color:#e8720c}
+.btn{background:#e8720c;color:#fff!important;padding:10px 22px;border-radius:6px;font-weight:600}
+.btn:hover{background:#d06000}
+
+/* Hero */
+.hero{background:linear-gradient(135deg,#1a3a5c 0%,#2a5a8c 100%);color:#fff;padding:80px 20px;text-align:center}
+.hero h2{font-size:2.6rem;margin-bottom:15px}
+.hero p{font-size:1.2rem;opacity:.9;max-width:600px;margin:0 auto 30px}
+.hero-badges{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.hero-badges span{background:rgba(255,255,255,.15);padding:8px 18px;border-radius:20px;font-size:.9rem}
+.hero .btn{font-size:1.1rem;padding:14px 35px;display:inline-block;margin-top:10px}
+
+/* Services */
+.section{max-width:1100px;margin:auto;padding:60px 20px}
+.section-title{text-align:center;margin-bottom:40px}
+.section-title h3{font-size:2rem;color:#1a3a5c}
+.section-title p{color:#777;margin-top:8px}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:25px}
+.service-card{background:#f8f9fb;border-radius:12px;padding:30px;text-align:center;transition:transform .2s,box-shadow .2s}
+.service-card:hover{transform:translateY(-4px);box-shadow:0 8px 25px rgba(0,0,0,.1)}
+.service-card .icon{font-size:2.5rem;margin-bottom:12px}
+.service-card h4{color:#1a3a5c;margin-bottom:8px}
+.service-card p{font-size:.9rem;color:#666}
+
+/* Reviews */
+.reviews-bg{background:#f4f6f9}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.review-card{background:#fff;border-radius:10px;padding:25px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.stars{color:#f5a623;font-size:1.1rem;margin-bottom:8px}
+.review-card .author{font-weight:600;margin-top:12px;color:#1a3a5c}
+
+/* Info Bar */
+.info-bar{background:#1a3a5c;color:#fff;padding:40px 20px}
+.info-grid{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;text-align:center}
+.info-grid h4{font-size:2rem;color:#e8720c}
+.info-grid p{font-size:.9rem;opacity:.8;margin-top:5px}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,#e8720c,#ff9a3c);color:#fff;text-align:center;padding:60px 20px}
+.cta h3{font-size:2rem;margin-bottom:10px}
+.cta p{font-size:1.1rem;opacity:.9;margin-bottom:25px}
+.cta .btn{background:#1a3a5c;font-size:1.1rem;padding:14px 35px;display:inline-block}
+
+/* Footer */
+footer{background:#111;color:#aaa;text-align:center;padding:30px 20px;font-size:.85rem}
+footer a{color:#e8720c}
+
+/* Chatbot Widget */
+.chat-btn{position:fixed;bottom:25px;right:25px;width:64px;height:64px;border-radius:50%;background:#e8720c;color:#fff;border:none;font-size:28px;cursor:pointer;box-shadow:0 4px 15px rgba(232,114,12,.4);z-index:1000;transition:transform .2s}
+.chat-btn:hover{transform:scale(1.1)}
+.chat-window{position:fixed;bottom:100px;right:25px;width:380px;max-height:520px;background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.2);z-index:1000;display:none;flex-direction:column;overflow:hidden}
+.chat-window.open{display:flex}
+.chat-header{background:#1a3a5c;color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px}
+.chat-header .avatar{width:36px;height:36px;border-radius:50%;background:#e8720c;display:flex;align-items:center;justify-content:center;font-size:18px}
+.chat-header div h5{font-size:.95rem;margin-bottom:2px}
+.chat-header div span{font-size:.75rem;opacity:.7}
+.chat-close{margin-left:auto;background:none;border:none;color:#fff;font-size:20px;cursor:pointer}
+.chat-body{flex:1;padding:20px;overflow-y:auto;background:#f8f9fb;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:80%;padding:12px 16px;border-radius:16px;font-size:.9rem;line-height:1.4}
+.msg.bot{background:#fff;border:1px solid #e5e5e5;border-bottom-left-radius:4px;align-self:flex-start}
+.msg.user{background:#1a3a5c;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.chat-input{display:flex;border-top:1px solid #eee;padding:12px}
+.chat-input input{flex:1;border:none;padding:10px;font-size:.9rem;outline:none}
+.chat-input button{background:#e8720c;color:#fff;border:none;padding:10px 18px;border-radius:8px;cursor:pointer;font-weight:600}
+.chat-powered{text-align:center;padding:6px;font-size:.7rem;color:#999;background:#f8f9fb}
+.chat-powered a{color:#e8720c;font-weight:600}
+
+/* Powered Badge */
+.ax-badge{position:fixed;bottom:25px;left:25px;background:#1a3a5c;color:#fff;padding:8px 14px;border-radius:8px;font-size:.75rem;z-index:999;display:flex;align-items:center;gap:6px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.ax-badge span{color:#e8720c;font-weight:700}
+
+@media(max-width:768px){
+  .hero h2{font-size:1.8rem}
+  nav{display:none}
+  .chat-window{width:calc(100% - 30px);right:15px;bottom:90px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>📞 (555) 247-MIKE</span>
+  <span>🕐 Mon-Sat 7AM-7PM | 24/7 Emergency</span>
+  <span>📍 Serving Greater Springfield Area</span>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">🔧</div>
+      <h1>Mike's Plumbing & HVAC<small>LICENSED & INSURED SINCE 2008</small></h1>
+    </div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#about">About</a>
+      <a href="tel:5552476453" class="btn">Call Now</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h2>Fast, Honest Plumbing & HVAC<br>You Can Count On</h2>
+  <p>Family-owned and operated. We treat your home like our own. No surprise fees, ever.</p>
+  <a href="tel:5552476453" class="btn">📞 Call (555) 247-MIKE</a>
+  <div class="hero-badges">
+    <span>⭐ 4.9 Stars (280+ Reviews)</span>
+    <span>🛡️ Licensed & Insured</span>
+    <span>⚡ Same-Day Service</span>
+    <span>💰 Free Estimates</span>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="section-title">
+    <h3>Our Services</h3>
+    <p>Residential & commercial — we do it all</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card"><div class="icon">🚿</div><h4>Plumbing Repair</h4><p>Leaky faucets, burst pipes, drain cleaning, water heater repair & installation.</p></div>
+    <div class="service-card"><div class="icon">❄️</div><h4>AC & Cooling</h4><p>AC repair, installation, maintenance, and ductwork for year-round comfort.</p></div>
+    <div class="service-card"><div class="icon">🔥</div><h4>Heating</h4><p>Furnace repair, boiler service, heat pump installation, and seasonal tune-ups.</p></div>
+    <div class="service-card"><div class="icon">🚨</div><h4>24/7 Emergency</h4><p>Burst pipe at 2AM? No problem. We're here when you need us most.</p></div>
+    <div class="service-card"><div class="icon">🏠</div><h4>Remodeling</h4><p>Kitchen & bathroom plumbing for your renovation projects.</p></div>
+    <div class="service-card"><div class="icon">🔍</div><h4>Inspections</h4><p>Pre-purchase plumbing & HVAC inspections. Know before you buy.</p></div>
+  </div>
+</section>
+
+<section class="reviews-bg" id="reviews">
+  <div class="section" style="padding-top:60px;padding-bottom:60px">
+    <div class="section-title">
+      <h3>What Our Customers Say</h3>
+      <p>280+ five-star reviews and counting</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Mike's team came out the same day I called. Fixed our leaking water heater in under an hour. Fair price, great work!"</p>
+        <div class="author">— Sarah M.</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"We've used Mike's for our AC maintenance 3 years running. Always professional, always on time. Highly recommend!"</p>
+        <div class="author">— James T.</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Had an emergency pipe burst on a Sunday night. They answered the phone and had someone here within 45 minutes. Lifesavers!"</p>
+        <div class="author">— Patricia K.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="info-bar" id="about">
+  <div class="info-grid">
+    <div><h4>15+</h4><p>Years in Business</p></div>
+    <div><h4>4,800+</h4><p>Jobs Completed</p></div>
+    <div><h4>4.9★</h4><p>Google Rating</p></div>
+    <div><h4>24/7</h4><p>Emergency Service</p></div>
+  </div>
+</div>
+
+<section class="cta">
+  <h3>Need a Plumber or HVAC Tech?</h3>
+  <p>Call now for a free estimate. Same-day service available.</p>
+  <a href="tel:5552476453" class="btn">📞 (555) 247-MIKE</a>
+</section>
+
+<footer>
+  <p>© 2024 Mike's Plumbing & HVAC | Springfield, IL | License #PLB-2024-1847</p>
+  <p style="margin-top:8px">AI-powered customer service by <a href="https://axautomations.com" target="_blank">Ax Automations</a></p>
+</footer>
+
+<!-- Ax Automations Powered Badge -->
+<div class="ax-badge">⚡ Powered by <span>Ax Automations</span></div>
+
+<!-- Chatbot Widget -->
+<button class="chat-btn" onclick="toggleChat()" id="chatBtn">💬</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="avatar">🔧</div>
+    <div>
+      <h5>Mike's Assistant</h5>
+      <span>Typically replies instantly</span>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="msg bot">Hi! 👋 Welcome to Mike's Plumbing & HVAC. How can I help you today?</div>
+    <div class="msg bot">I can help with scheduling, pricing, emergency service, or answer any questions about our services.</div>
+  </div>
+  <div class="chat-powered">Powered by <a href="https://axautomations.com" target="_blank">Ax Automations</a></div>
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter')sendMsg()">
+    <button onclick="sendMsg()">Send</button>
+  </div>
+</div>
+
+<script>
+function toggleChat(){
+  document.getElementById('chatWindow').classList.toggle('open');
+}
+const responses = {
+  schedule: "I'd be happy to schedule a service call! We have availability as early as tomorrow. What type of service do you need — plumbing, AC, or heating?",
+  price: "Great question! We offer free estimates for most jobs. A standard service call is $89, which gets waived if you proceed with the repair. Want me to schedule a free estimate?",
+  emergency: "For emergencies, we're available 24/7! I'll connect you with our dispatch team right away. You can also call us directly at (555) 247-MIKE.",
+  hours: "We're open Monday through Saturday, 7AM to 7PM. For emergencies, we're available 24/7 — just call (555) 247-MIKE!",
+  default: "Thanks for reaching out! I can help with scheduling, pricing, or any questions about our plumbing and HVAC services. What would you like to know?"
+};
+function sendMsg(){
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if(!msg) return;
+  const body = document.getElementById('chatBody');
+  body.innerHTML += '<div class="msg user">'+msg+'</div>';
+  input.value = '';
+  const lower = msg.toLowerCase();
+  let reply = responses.default;
+  if(lower.match(/schedul|appoint|book|availab/)) reply = responses.schedule;
+  else if(lower.match(/price|cost|how much|estimate|rate/)) reply = responses.price;
+  else if(lower.match(/emergency|urgent|flood|burst|leak/)) reply = responses.emergency;
+  else if(lower.match(/hour|open|close|when/)) reply = responses.hours;
+  setTimeout(()=>{
+    body.innerHTML += '<div class="msg bot">'+reply+'</div>';
+    body.scrollTop = body.scrollHeight;
+  }, 800);
+  body.scrollTop = body.scrollHeight;
+}
+// Auto-open chat after 3 seconds
+setTimeout(()=>{ document.getElementById('chatWindow').classList.add('open'); }, 3000);
+</script>
+</body>
+</html>
